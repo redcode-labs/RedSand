@@ -54,15 +54,15 @@ jobs:
               }
           }
 
-          # Also verify the REtoolkit release still has a *.7z asset — the matcher
-          # in installREToolkit.ps1 depends on it.
+          # Also verify the REtoolkit release still has an asset installREToolkit.ps1's
+          # matcher can find (either a .7z wrapper or a bare *_setup.exe as per latest (at the time of writing this lol) release).
           try {
               $release = Invoke-RestMethod -Uri 'https://api.github.com/repos/mentebinaria/retoolkit/releases/latest' -TimeoutSec 30
-              $asset = $release.assets | Where-Object { $_.name -like '*.7z' } | Select-Object -First 1
+              $asset = $release.assets | Where-Object { $_.name -like '*.7z' -or $_.name -like '*_setup.exe' } | Select-Object -First 1
               if ($asset) {
                   Write-Host "OK: retoolkit latest = $($release.tag_name), asset = $($asset.name)"
               } else {
-                  Write-Host "::error::retoolkit release $($release.tag_name) has no *.7z asset — installREToolkit.ps1 will break"
+                  Write-Host "::error::retoolkit release $($release.tag_name) has no .7z or *_setup.exe asset — installREToolkit.ps1 will break"
                   $failures += 'retoolkit asset pattern'
               }
           } catch {
