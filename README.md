@@ -8,9 +8,9 @@
 
 ## About
 
-RedSand is a set of pre-made `.wsb` profiles that spin up a Windows Sandbox tailored for security work — just double-click one. Each profile maps a read-only `Utils/` folder (scripts, toolkits) plus the host folders appropriate for its workflow, then runs a setup script on logon.
+RedSand is a set of pre-made `.wsb` profiles that spin up a Windows Sandbox tailored for security work - just double-click one. Each profile maps a read-only `Utils/` folder (scripts, toolkits) plus the host folders appropriate for its workflow, then runs a setup script on logon.
 
-Modify the `.wsb` and `.ps1` files freely to match your workflow. Contributions of all kinds — new scripts, `.wsb` tweaks, documentation — are welcome.
+Modify the `.wsb` and `.ps1` files freely to match your workflow. Contributions of all kinds - new scripts, `.wsb` tweaks, documentation - are welcome.
 
 ## Gallery
 
@@ -18,7 +18,7 @@ Modify the `.wsb` and `.ps1` files freely to match your workflow. Contributions 
   <img src="media/01-boot.png" alt="Sandbox boot screen with dark theme and RedSand wallpaper" width="60%" />
 </p>
 
-<p align="center"><sub><i>Post-logon boot — dark theme and RedSand wallpaper applied by setup.ps1.</i></sub></p>
+<p align="center"><sub><i>Post-logon boot - dark theme and RedSand wallpaper applied by setup.ps1.</i></sub></p>
 
 ## Quick start
 
@@ -31,11 +31,11 @@ Modify the `.wsb` and `.ps1` files freely to match your workflow. Contributions 
 2. Pick a profile from `profiles/` and double-click it. Start with `profiles\RedSand.wsb` if unsure.
 3. The sandbox boots, `setup.ps1` runs automatically, and you land on a desktop ready to work.
 
-**Tip:** For first-time setup, `Utils\Scripts\AdditionalScripts\OnHost\prepareForRedSand.ps1` orchestrates step 1 (feature check) and pre-stages tools in `Utils/Toolkits/` so the strict profiles have something to work with — interactive picker, or pass `-All` to grab everything.
+**Tip:** For first-time setup, `Utils\Scripts\AdditionalScripts\OnHost\prepareForRedSand.ps1` orchestrates step 1 (feature check) and pre-stages tools in `Utils/Toolkits/` so the strict profiles have something to work with - interactive picker, or pass `-All` to grab everything.
 
 ## Profiles
 
-Pick the profile that matches your workflow. All profiles share the same `setup.ps1` (dark theme, dev mode, wallpaper, ExecutionPolicy) — they differ in sandbox isolation knobs and which host folders are mapped.
+Pick the profile that matches your workflow. All profiles share the same `setup.ps1` (dark theme, dev mode, wallpaper, ExecutionPolicy) - they differ in sandbox isolation knobs and which host folders are mapped.
 
 | Setting | `RedSand.wsb` (default) | `RedSand-Analysis.wsb` | `RedSand-Forensics.wsb` |
 |---|---|---|---|
@@ -48,18 +48,18 @@ Pick the profile that matches your workflow. All profiles share the same `setup.
 | `PrinterRedirection` | Default | **Disable** | **Disable** |
 | `VGpu` | Default | **Disable** | Default |
 | `MemoryInMB` | 4096 | 4096 | **8192** |
-| `Files/` mapping | read-write | — | — |
-| `Input/` mapping | — | **read-only** | **read-only** |
-| `Output/` mapping | — | **read-write** | **read-write** |
+| `Files/` mapping | read-write | - | - |
+| `Input/` mapping | - | **read-only** | **read-only** |
+| `Output/` mapping | - | **read-write** | **read-write** |
 | `Utils/` mapping | read-only | read-only | read-only |
 
-- **Default** — general-purpose; `Files/` is read-write scratch space.
-- **Analysis** — drop samples into `Input/` *before launch* (it's read-only inside, so the sample can't tamper with the original or delete itself). Analysis artifacts land in `Output/`. The wsb has commented-out auto-run hints for: Defender disable, lightweight tool pack, and REtoolkit — uncomment what you need. Tool installs require network on first boot.
-- **Forensics** — drop evidence images into `Input/` *before launch*. Notes/exports land in `Output/`. Same isolation as Analysis but vGPU stays on for image-viewer responsiveness. Commented hints for Defender disable and a narrow forensics tool pack are in the wsb.
+- **Default** - general-purpose; `Files/` is read-write scratch space.
+- **Analysis** - drop samples into `Input/` *before launch* (it's read-only inside, so the sample can't tamper with the original or delete itself). Analysis artifacts land in `Output/`. The wsb has commented-out auto-run hints for: Defender disable, lightweight tool pack, and REtoolkit - uncomment what you need. Tool installs require network on first boot.
+- **Forensics** - drop evidence images into `Input/` *before launch*. Notes/exports land in `Output/`. Same isolation as Analysis but vGPU stays on for image-viewer responsiveness. Commented hints for Defender disable and a narrow forensics tool pack are in the wsb.
 
-Each profile's `.wsb` has the `Output/` mapping clearly marked — comment that `MappedFolder` block out if you want a sandbox with zero writable host mappings.
+Each profile's `.wsb` has the `Output/` mapping clearly marked - comment that `MappedFolder` block out if you want a sandbox with zero writable host mappings.
 
-**If you pick a network-off profile (Analysis / Forensics), run the on-host downloader scripts first** so the tools you need are pre-staged in `Utils/Toolkits/` before launch — once the sandbox boots there's no way to fetch them.
+**If you pick a network-off profile (Analysis / Forensics), run the on-host downloader scripts first** so the tools you need are pre-staged in `Utils/Toolkits/` before launch - once the sandbox boots there's no way to fetch them.
 
 What `setup.ps1` does on every profile:
 
@@ -72,7 +72,7 @@ What `setup.ps1` does on every profile:
 
 ```
 RedSand/
-├── profiles/                   # Sandbox configs — double-click one to launch
+├── profiles/                   # Sandbox configs - double-click one to launch
 │   ├── RedSand.wsb             # Default
 │   ├── RedSand-Analysis.wsb    # No network, max isolation, read-only Input/
 │   └── RedSand-Forensics.wsb   # No network, 8 GB, read-only Input/
@@ -122,9 +122,9 @@ powershell.exe -ExecutionPolicy Bypass -File .\Utils\Scripts\AdditionalScripts\O
 | `installForensicsTools.ps1` | Narrow forensics pack via scoop: HxD, ExifTool (complements pre-staged Sysinternals + EZ tools). |
 | `installREToolkit.ps1` | Downloads the latest [REtoolkit](https://github.com/mentebinaria/retoolkit) release and runs the silent installer. |
 | `disableDefender.ps1` | Disables Defender **inside the sandbox only** (host untouched). Use when samples would otherwise be quarantined. |
-| `excludeInputFromDefender.ps1` | Softer alternative — keeps Defender running but adds `Input/` to its exclusion list. |
+| `excludeInputFromDefender.ps1` | Softer alternative - keeps Defender running but adds `Input/` to its exclusion list. |
 | `godMode.ps1` | Creates a "God Mode" control-panel folder on the desktop. |
-| `customScript.ps1` | Empty hook — drop whatever you want auto-run here. |
+| `customScript.ps1` | Empty hook - drop whatever you want auto-run here. |
 
 To auto-run any in-sandbox script on logon, uncomment the matching line in your chosen profile's `.wsb`:
 
@@ -140,12 +140,12 @@ The `.wsb` schema is documented by Microsoft: [Windows Sandbox configuration](ht
 
 Common tweaks:
 
-- **More RAM** — bump `<MemoryInMB>`
-- **Re-enable clipboard** — set `<ClipboardRedirection>Enable</ClipboardRedirection>` (handy for paste-in samples, but breaks the isolation guarantee)
-- **GPU passthrough** — already `Default`; change to `Disable` if you want strict CPU-only execution
-- **Extra logon commands** — add more `<Command>` entries in `<LogonCommand>`
+- **More RAM** - bump `<MemoryInMB>`
+- **Re-enable clipboard** - set `<ClipboardRedirection>Enable</ClipboardRedirection>` (handy for paste-in samples, but breaks the isolation guarantee)
+- **GPU passthrough** - already `Default`; change to `Disable` if you want strict CPU-only execution
+- **Extra logon commands** - add more `<Command>` entries in `<LogonCommand>`
 
-For one-off in-sandbox setup, edit `customScript.ps1` and uncomment its `<Command>` line in your profile's wsb — keeps your customizations out of the always-run `setup.ps1`.
+For one-off in-sandbox setup, edit `customScript.ps1` and uncomment its `<Command>` line in your profile's wsb - keeps your customizations out of the always-run `setup.ps1`.
 
 If you don't want a profile's writable `Output/` mapping persisting state on the host, comment out the `Output/` `MappedFolder` block in that wsb (it's marked with an inline comment).
 
@@ -161,7 +161,7 @@ powershell.exe -ExecutionPolicy Bypass -File .\Utils\Scripts\AdditionalScripts\O
 powershell.exe -ExecutionPolicy Bypass -File .\Utils\Scripts\AdditionalScripts\OnHost\build-toolkit-installer.ps1
 ```
 
-The tool-pack builder asks for install scope — pick **Global** for the sandbox (admin install via scoop's `--global`) or **Per-user** if you're generating something for your everyday machine. The generated script adapts: per-user output drops the `#Requires -RunAsAdministrator` line and the `--global` flag, so the same builder works for both RedSand and standalone use.
+The tool-pack builder asks for install scope - pick **Global** for the sandbox (admin install via scoop's `--global`) or **Per-user** if you're generating something for your everyday machine. The generated script adapts: per-user output drops the `#Requires -RunAsAdministrator` line and the `--global` flag, so the same builder works for both RedSand and standalone use.
 
 ### Using your own tools (`Tools/`)
 
@@ -172,7 +172,7 @@ Every profile maps `Tools/` read-only into the sandbox at `C:\users\WDAGUtilityA
    ```cmd
    mklink /J Tools\IDA "C:\Program Files\IDA Free 9.0"
    ```
-   `/J` doesn't require admin (unlike `/D` symlinks). The sandbox sees `Desktop\Tools\IDA\` mapped to that host directory — read-only, so the sandbox can't mutate your install.
+   `/J` doesn't require admin (unlike `/D` symlinks). The sandbox sees `Desktop\Tools\IDA\` mapped to that host directory - read-only, so the sandbox can't mutate your install.
 3. **Map an arbitrary host path directly in a wsb.** When a tool lives somewhere awkward (different drive, path with spaces, etc.) and you don't want a junction, add a `MappedFolder` to your profile's `.wsb` with an explicit `<SandboxFolder>` destination:
    ```xml
    <MappedFolder>
@@ -181,7 +181,7 @@ Every profile maps `Tools/` read-only into the sandbox at `C:\users\WDAGUtilityA
      <ReadOnly>true</ReadOnly>
    </MappedFolder>
    ```
-   `<HostFolder>` is the source on the host; `<SandboxFolder>` is the *destination* inside the VM. Omit `<SandboxFolder>` and the mapping defaults to `C:\users\WDAGUtilityAccount\Desktop\<basename>\` — fine for most folders, but `<SandboxFolder>` is useful when (a) you want a clean path like `C:\BinaryNinja\` that scripts inside the sandbox can reference, (b) two host folders share a basename and would collide on the default Desktop scheme, or (c) the host folder name contains spaces and you'd rather not navigate `Desktop\Binary Ninja\` in PowerShell.
+   `<HostFolder>` is the source on the host; `<SandboxFolder>` is the *destination* inside the VM. Omit `<SandboxFolder>` and the mapping defaults to `C:\users\WDAGUtilityAccount\Desktop\<basename>\` - fine for most folders, but `<SandboxFolder>` is useful when (a) you want a clean path like `C:\BinaryNinja\` that scripts inside the sandbox can reference, (b) two host folders share a basename and would collide on the default Desktop scheme, or (c) the host folder name contains spaces and you'd rather not navigate `Desktop\Binary Ninja\` in PowerShell.
 
    **Don't want to hand-edit XML?** `build-wsb.ps1` handles this interactively. When you say yes to "Add another mapped folder?" it prompts for:
    ```
@@ -198,17 +198,17 @@ Every profile maps `Tools/` read-only into the sandbox at `C:\users\WDAGUtilityA
 
 A few things worth knowing before you drop sensitive material into the sandbox:
 
-- **`Files/` persists on the host.** The sandbox VM is destroyed on shutdown, but anything written to `C:\users\WDAGUtilityAccount\Desktop\Files\` from inside is the same bytes as `./Files/` on your host. Treat that folder as host filesystem, not sandbox memory — don't put credentials there, and be careful about what malware artifacts you drop into it.
+- **`Files/` persists on the host.** The sandbox VM is destroyed on shutdown, but anything written to `C:\users\WDAGUtilityAccount\Desktop\Files\` from inside is the same bytes as `./Files/` on your host. Treat that folder as host filesystem, not sandbox memory - don't put credentials there, and be careful about what malware artifacts you drop into it.
 - **Don't analyze live evasive malware here.** Windows Sandbox is a convenience VM, not a research-grade analysis environment. Samples that fingerprint sandboxes, attempt escape via shared kernel surface, or rely on Hyper-V tricks may behave unexpectedly. Use REMnux / FLARE-VM on dedicated hardware for that.
 - **Defaults are a baseline, not a guarantee.** RedSand ships with `ProtectedClient`, clipboard disabled, and a fixed memory cap, but networking is on by default. Tighten the `.wsb` further if your threat model requires it.
-- **Bootstrap scripts run remote code.** `installChocoAndScoop.ps1` and `installREToolkit.ps1` execute code fetched from upstream over HTTPS — this is the documented install pattern for those projects, but it does mean a compromised upstream becomes a compromised sandbox. The sandbox's disposability is your main mitigation.
+- **Bootstrap scripts run remote code.** `installChocoAndScoop.ps1` and `installREToolkit.ps1` execute code fetched from upstream over HTTPS - this is the documented install pattern for those projects, but it does mean a compromised upstream becomes a compromised sandbox. The sandbox's disposability is your main mitigation.
 - **WSL doesn't work inside Windows Sandbox.** WSL2 needs nested virtualization, and the `.wsb` schema doesn't expose a knob to enable it. If you need Linux tooling inside the sandbox, look at Cygwin / MSYS2, or run scripted tools via portable Python / Node installed through scoop / choco.
 
 See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). New `.ps1` scripts, `.wsb` tweaks, and doc improvements all welcome. CI runs PSScriptAnalyzer, parses every script, and validates the `.wsb` XML — please make sure it goes green.
+See [CONTRIBUTING.md](CONTRIBUTING.md). New `.ps1` scripts, `.wsb` tweaks, and doc improvements all welcome. CI runs PSScriptAnalyzer, parses every script, and validates the `.wsb` XML - please make sure it goes green.
 
 ## Credits
 
